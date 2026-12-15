@@ -184,6 +184,7 @@ beforeAll(async () => {
           allowedResources: [{ type: 'DesignToken', value: colorToken.sys.id }]
         }
       ],
+      componentTree: [],
       dataAssemblies: [resourceLink('Contentful:DataAssembly', dataAssemblyUrn(publishedAssemblyA.sys.id))],
       metadata: { tags: [], concepts: [] }
     }
