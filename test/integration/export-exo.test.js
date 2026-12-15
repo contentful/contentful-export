@@ -97,19 +97,20 @@ beforeAll(async () => {
   const assemblyA = await client.dataAssembly.create(
     {},
     {
-      sys: { type: 'DataAssembly', dataType: [{ id: 'message', name: 'Message', type: 'String', required: true }] },
       metadata: { tags: [] },
       name: 'Assembly A',
       description: 'Test data assembly A',
-      parameters: {
-        p_entry: {
+      parameters: [
+        {
+          id: 'p_entry',
           name: 'Entry',
           type: 'ResourceLink',
+          required: true,
           allowedResources: [
             { type: 'Contentful:Entry', source: 'crn:contentful:::content:spaces/$self/environments/$self', allowedTypes: [CONTENT_TYPE_ID] }
           ]
         }
-      },
+      ],
       resolvers: {
         r_node: {
           source: 'Contentful:GraphQL',
@@ -125,19 +126,20 @@ beforeAll(async () => {
   const assemblyB = await client.dataAssembly.create(
     {},
     {
-      sys: { type: 'DataAssembly', dataType: [{ id: 'message', name: 'Message', type: 'String', required: true }] },
       metadata: { tags: [] },
       name: 'Assembly B',
       description: 'Test data assembly B',
-      parameters: {
-        p_entry: {
+      parameters: [
+        {
+          id: 'p_entry',
           name: 'Entry',
           type: 'ResourceLink',
+          required: true,
           allowedResources: [
             { type: 'Contentful:Entry', source: 'crn:contentful:::content:spaces/$self/environments/$self', allowedTypes: [CONTENT_TYPE_ID] }
           ]
         }
-      },
+      ],
       resolvers: {
         r_node: {
           source: 'Contentful:GraphQL',
