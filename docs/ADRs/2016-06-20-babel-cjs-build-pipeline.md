@@ -3,7 +3,9 @@
 
 ## Status
 
-Superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md)
+Accepted
+
+> **Note:** The Babel build-tool choice here is superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md), which migrates to tsdown and adds a dual CJS/ESM build. CJS output itself is unaffected by ADR 006 -- it still ships, just deprecated for removal in a future major version. Full removal of CJS support will need its own future ADR once that major-version work is scheduled.
 
 ## Context
 

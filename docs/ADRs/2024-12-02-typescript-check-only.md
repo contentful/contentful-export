@@ -3,7 +3,9 @@
 
 ## Status
 
-Superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md)
+Accepted
+
+> **Note:** The standalone `tsc --noEmit` check this ADR added is removed as part of [006](./2026-12-28-tsdown-dual-cjs-esm.md), which migrates the build to tsdown and drops the separate type-check step in favor of relying on build success, lint, and tests.
 
 ## Context
 

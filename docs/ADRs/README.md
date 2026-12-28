@@ -3,9 +3,9 @@
 
 | ADR | Date | Status | Title |
 |---|---|---|---|
-| [001](./2016-06-20-babel-cjs-build-pipeline.md) | 2016-06-20 | Superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md) | Use Babel to transpile ES2015+ to CommonJS |
+| [001](./2016-06-20-babel-cjs-build-pipeline.md) | 2016-06-20 | Accepted (see note re: [006](./2026-12-28-tsdown-dual-cjs-esm.md)) | Use Babel to transpile ES2015+ to CommonJS |
 | [002](./2016-06-20-semantic-release.md) | 2016-06-20 | Accepted | Use semantic-release for automated versioning and publishing |
-| [003](./2024-12-02-typescript-check-only.md) | 2024-12-02 | Superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md) | Add TypeScript type checking (no emit) |
+| [003](./2024-12-02-typescript-check-only.md) | 2024-12-02 | Accepted (see note re: [006](./2026-12-28-tsdown-dual-cjs-esm.md)) | Add TypeScript type checking (no emit) |
 | [004](./2025-11-14-circleci-to-github-actions.md) | 2025-11-14 | Accepted | Migrate CI/CD from CircleCI to GitHub Actions |
 | [005](./2026-04-09-cma-v12-node-22-minimum.md) | 2026-04-09 | Accepted | Update to CMA.js v12 and drop Node <22 support |
 | [006](./2026-12-28-tsdown-dual-cjs-esm.md) | 2026-12-28 | Accepted | Migrate build to tsdown and publish dual CJS/ESM output |
