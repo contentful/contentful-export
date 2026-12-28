@@ -2,28 +2,25 @@
   "name": "contentful-export",
   "version": "0.0.0-determined-by-semantic-release",
   "description": "this tool allows you to export a space to a JSON dump",
-  "type": "commonjs",
-  "main": "./dist/cjs/index.js",
-  "module": "./dist/esm/index.js",
+  "type": "module",
+  "main": "./dist/index.js",
   "types": "./types.d.ts",
   "exports": {
     ".": {
       "types": "./types.d.ts",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js",
-      "default": "./dist/cjs/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "bin": {
     "contentful-export": "./bin/contentful-export"
   },
   "scripts": {
-    "build": "npm run clean && tsdown && npm run build:markers",
-    "build:markers": "echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "build": "npm run clean && tsdown",
     "build:watch": "tsdown --watch",
     "clean": "rimraf dist && rimraf coverage",
     "lint": "eslint lib bin/* types.d.ts",
@@ -106,7 +103,8 @@
     "dist",
     "example-config.json",
     "index.js",
-    "types.d.ts"
+    "types.d.ts",
+    "MIGRATION.md"
   ],
   "config": {
     "commitizen": {

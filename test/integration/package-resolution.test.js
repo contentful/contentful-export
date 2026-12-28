@@ -3,16 +3,19 @@ import { mkdtempSync, rmSync, copyFileSync, writeFileSync, mkdirSync } from 'fs'
 import { tmpdir } from 'os'
 import { join } from 'path'
 
-// Unlike the other integration tests, which import dist/cjs/index directly
-// by relative path, this one verifies the thing a real external consumer
-// actually depends on: that package.json's exports/main/module wiring
-// resolves correctly for both require() and import. It installs the built
-// package from a real npm tarball into throwaway apps and runs a separate
-// `node` process against it, so module resolution is never short-circuited
-// by Jest's own module system. This only checks that the package loads and
-// has the right default-export shape — it does not invoke an export or make
-// any network call; real export behavior is covered by the other
-// integration tests in this directory.
+// Unlike the other integration tests, which import dist/index directly by
+// relative path, this one verifies the thing a real external consumer
+// actually depends on: that package.json's exports/main wiring resolves the
+// way this package actually intends. It installs the built package from a
+// real npm tarball into throwaway apps and runs a separate `node` process
+// against it, so module resolution is never short-circuited by Jest's own
+// module system. It does not invoke an export or make any network call;
+// real export behavior is covered by the other integration tests here.
+//
+// This package is ESM only (see MIGRATION.md) -- the ESM case asserts a
+// real, usable function; the CJS case asserts the actual (non-obvious)
+// failure mode a require() consumer hits on Node >= 22.12, rather than
+// assuming a hard throw.
 
 jest.setTimeout(60000)
 
@@ -49,7 +52,7 @@ function runConsumerScript (appDir, fixtureFileName) {
   return execFileSync('node', [scriptPath], { cwd: appDir, encoding: 'utf8' })
 }
 
-test('a CJS consumer can require() the published package', () => {
+test('a CJS consumer\'s require() no longer returns a usable default export', () => {
   const appDir = installConsumerApp('cjs-app')
   const output = runConsumerScript(appDir, 'consumer.cjs')
   expect(output).toContain('OK')

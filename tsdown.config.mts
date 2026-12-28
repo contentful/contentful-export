@@ -1,24 +1,21 @@
 import { defineConfig } from 'tsdown'
 
 const entries = ['lib/index.js', 'lib/usageParams.js']
-const formats = ['cjs', 'esm']
 
-// One config per entry+format so each output file is a fully self-contained
-// bundle with no shared chunks, matching the current single-file-per-module
-// dist layout.
+// One config per entry so each output file is a fully self-contained bundle
+// with no shared chunks, matching the current single-file-per-module dist
+// layout. ESM only -- this package no longer ships a CJS build.
 export default defineConfig(
-  entries.flatMap((entry) =>
-    formats.map((format) => ({
-      entry: [entry],
-      format,
-      outDir: `dist/${format}`,
-      platform: 'node',
-      target: 'node22',
-      dts: false,
-      clean: false,
-      outputOptions: {
-        entryFileNames: '[name].js'
-      }
-    }))
-  )
+  entries.map((entry) => ({
+    entry: [entry],
+    format: 'esm',
+    outDir: 'dist',
+    platform: 'node',
+    target: 'node24',
+    dts: false,
+    clean: false,
+    outputOptions: {
+      entryFileNames: '[name].js'
+    }
+  }))
 )

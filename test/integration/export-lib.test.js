@@ -4,7 +4,7 @@ import fs from 'fs'
 import mkdirp from 'mkdirp'
 import rimraf from 'rimraf'
 
-import runContentfulExport from '../../dist/cjs/index'
+import runContentfulExport from '../../dist/index'
 
 const fsPromises = fs.promises
 
