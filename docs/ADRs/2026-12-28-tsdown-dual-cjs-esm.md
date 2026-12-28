@@ -27,7 +27,7 @@ The standalone `tsc --noEmit` check (ADR 003) is dropped rather than ported to t
 
 Babel (`@babel/core`, `@babel/preset-env`, `babel-jest`) is kept, but now only for Jest's test transform -- `babel-plugin-add-module-exports` and `@babel/cli` are removed since nothing invokes the Babel CLI directly anymore. `babel.config.json`'s target was bumped from Node 12 to Node 22, resolving the inconsistency noted in ADR 001.
 
-A new `test/integration/package-resolution.test.js` verifies the `exports` wiring itself: it packs the built package with `npm pack`, installs the tarball into two throwaway apps, and runs a separate `node` process against each (one `require()`-ing, one `import`-ing) -- unlike the other integration tests, which import `dist/cjs/index` directly by relative path and never exercise package resolution. Network calls are stubbed with `nock` (installed from the repo's own `node_modules` into each throwaway app, since Node's ESM loader ignores `NODE_PATH`); `require()`/`import` of `contentful-export` itself stays completely real.
+A new `test/integration/package-resolution.test.js` verifies the `exports` wiring itself: it packs the built package with `npm pack`, installs the tarball into two throwaway apps, and runs a separate `node` process against each (one `require()`-ing, one `import`-ing), asserting only that the module loads and the default export is a function -- unlike the other integration tests, which import `dist/cjs/index` directly by relative path and never exercise package resolution. It does not invoke an export or make any network call; real export behavior is covered by the other integration tests.
 
 ## Consequences
 

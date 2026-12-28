@@ -9,9 +9,10 @@ import { join } from 'path'
 // resolves correctly for both require() and import. It installs the built
 // package from a real npm tarball into throwaway apps and runs a separate
 // `node` process against it, so module resolution is never short-circuited
-// by Jest's own module system. The only thing stubbed is the network layer
-// (via nock, injected through NODE_PATH) — require()/import of
-// contentful-export itself is completely real.
+// by Jest's own module system. This only checks that the package loads and
+// has the right default-export shape — it does not invoke an export or make
+// any network call; real export behavior is covered by the other
+// integration tests in this directory.
 
 jest.setTimeout(60000)
 
@@ -38,14 +39,7 @@ function installConsumerApp (name) {
   const appDir = join(scratchDir, name)
   mkdirSync(appDir, { recursive: true })
   writeFileSync(join(appDir, 'package.json'), JSON.stringify({ name, private: true, version: '1.0.0' }))
-  // nock is installed from the repo's own node_modules (no registry fetch)
-  // purely to stub the network layer in the consumer script below —
-  // require()/import of contentful-export itself still resolves entirely
-  // from the real, separately installed tarball.
-  execFileSync(
-    'npm', ['install', tarballPath, join(repoRoot, 'node_modules', 'nock'), '--no-audit', '--no-fund'],
-    { cwd: appDir, stdio: 'ignore' }
-  )
+  execFileSync('npm', ['install', tarballPath, '--no-audit', '--no-fund'], { cwd: appDir, stdio: 'ignore' })
   return appDir
 }
 
