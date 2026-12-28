@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 // eslint-disable-next-line
-const runContentfulExport = require('../dist/index')
+const runContentfulExport = require('../dist/cjs/index')
 // eslint-disable-next-line
-const usageParams = require('../dist/usageParams')
+const usageParams = require('../dist/cjs/usageParams')
 
 console.log('We moved the CLI version of this tool into our Contentful CLI.\nThis allows our users to use and install only one single CLI tool to get the full Contentful experience.\nFor more info please visit https://github.com/contentful/contentful-cli/tree/master/docs/space/export')
 

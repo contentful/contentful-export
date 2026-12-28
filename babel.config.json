@@ -4,13 +4,12 @@
       "@babel/preset-env",
       {
         "targets": {
-          "node": "12"
+          "node": "22"
         }
       }
     ]
   ],
   "plugins": [
-    "@babel/plugin-proposal-object-rest-spread",
-    "add-module-exports"
+    "@babel/plugin-proposal-object-rest-spread"
   ]
 }

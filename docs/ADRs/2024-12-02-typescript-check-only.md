@@ -3,7 +3,7 @@
 
 ## Status
 
-Accepted
+Superseded by [006](./2026-12-28-tsdown-dual-cjs-esm.md)
 
 ## Context
 
