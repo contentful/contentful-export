@@ -19,7 +19,8 @@ To import your exported data, please refer to the [contentful-import](https://gi
 
 ### Pre-requisites
 
-- Node LTS
+- Node.js >=24
+- ESM only -- as of the latest major version, this package no longer ships a CommonJS build. See [MIGRATION.md](./MIGRATION.md) if you're upgrading from an older version.
 
 ### :cloud: Installation
 
@@ -29,9 +30,7 @@ npm install contentful-export
 
 ## :hand: Usage
 
-> **:warning: CommonJS support is deprecated.** `contentful-export` now ships both ESM (`import`) and CommonJS (`require`) builds, but **CJS support will be dropped in the next major version**. New code should use ESM.
-
-### ESM
+> **This package is ESM only.** CommonJS (`require`) support was removed in the latest major version. If you're upgrading from an older version and see `require()` failing, see [MIGRATION.md](./MIGRATION.md).
 
 ```javascript
 import contentfulExport from 'contentful-export'
@@ -44,26 +43,6 @@ const options = {
 
 // contentfulExport returns a Promise so you can use async/await, etc.
 await contentfulExport(options)
-```
-
-### CommonJS (deprecated)
-
-```javascript
-const contentfulExport = require('contentful-export')
-
-const options = {
-  spaceId: '<space_id>',
-  managementToken: '<content_management_api_key>',
-  ...
-}
-
-contentfulExport(options)
-  .then((result) => {
-    console.log('Your space data:', result)
-  })
-  .catch((err) => {
-    console.log('Oh no! Some errors occurred!', err)
-  })
 ```
 
 ### Querying

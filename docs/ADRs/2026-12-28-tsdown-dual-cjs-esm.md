@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted
+Superseded by [007](./2026-12-28-drop-cjs-esm-only.md)
+
+> **Note:** This ADR's build-tool choice (tsdown) stands. Its decision to keep shipping a CJS build alongside ESM is superseded by [007](./2026-12-28-drop-cjs-esm-only.md), which drops the CJS build entirely.
 
 ## Context
 

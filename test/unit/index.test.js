@@ -24,7 +24,10 @@ jest.mock('../../lib/tasks/init-client')
 jest.mock('../../lib/tasks/download-assets', () => jest.fn(() => mockDownloadAssets))
 jest.mock('../../lib/tasks/get-space-data', () => jest.fn(mockGetSpaceData))
 
-jest.mock('fs', () => ({ access: jest.fn((path, cb) => cb()) }))
+jest.mock('fs', () => ({
+  access: jest.fn((path, cb) => cb()),
+  readFileSync: jest.requireActual('fs').readFileSync
+}))
 jest.mock('mkdirp', () => jest.fn())
 jest.mock('bfj', () => ({ write: jest.fn().mockResolvedValue() }))
 jest.mock('contentful-batch-libs/dist/logging', () => ({

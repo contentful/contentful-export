@@ -16,12 +16,13 @@ Read this file first. It tells you where to find context in this repo.
 
 ## Sharp Edges & Invariants
 
-- **Never edit `dist/` directly.** It is a tsdown build artifact bundled from `lib/` into `dist/cjs` and `dist/esm`. Always edit source in `lib/` and run `npm run build`.
+- **Never edit `dist/` directly.** It is a tsdown build artifact bundled from `lib/` into `dist/index.js` and `dist/usageParams.js`. Always edit source in `lib/` and run `npm run build`.
+- **This package is ESM only.** CommonJS support was removed; root `package.json` has `"type": "module"` and the `exports` map has no `require` condition. See [MIGRATION.md](./MIGRATION.md) for what breaks and why.
 - **`types.d.ts` is hand-maintained.** It is NOT auto-generated. When changing the public API (options, return type), you must manually update `types.d.ts` to match.
 - **`usageParams.js` and `types.d.ts` must stay in sync.** CLI options (yargs definitions in `lib/usageParams.js`) and the TypeScript `Options` interface (`types.d.ts`) define the same option set. Changes to one must be reflected in the other.
 - **Webhooks and roles are master-only.** The code explicitly skips webhook and role export when `environmentId !== 'master'`. Do not change this -- it reflects a Contentful API constraint.
 - **The standalone CLI redirects to `contentful-cli`.** `bin/contentful-export` prints a notice that the CLI has moved to `contentful-cli`, then runs the export. Do not add new CLI-only features here.
-- **Integration tests require real Contentful spaces.** They are not mocked, except `test/integration/package-resolution.test.js`, which only verifies package resolution (CJS `require()` / ESM `import`) against a real npm-packed tarball -- it does not invoke an export or touch the network. CI provides the required secrets via environment variables. Do not commit tokens.
+- **Integration tests require real Contentful spaces.** They are not mocked, except `test/integration/package-resolution.test.js`, which only verifies package resolution against a real npm-packed tarball (ESM `import` resolves; CJS `require()` is asserted to fail/misbehave, since CJS support is removed) -- it does not invoke an export or touch the network. CI provides the required secrets via environment variables. Do not commit tokens.
 - **`package.json` version is `0.0.0-determined-by-semantic-release`.** Never set a version manually. `semantic-release` handles all versioning.
 - **`contentOnly` flag is a shorthand.** When set, it internally enables `skipRoles`, `skipContentModel`, and `skipWebhooks`. Do not duplicate this logic.
 - **ExO entities Organization entitlement-gated.** `includeExperienceOrchestration` defaults to `true`. When enabled, six ExO entity types are fetched using the `plainClient`. If the space lacks the `exo_m1` entitlement, each fetch fails silently: the entity array is set to `[]` and a warning is emitted. The export does not abort. See [docs/exo-export.md](./docs/exo-export.md).
@@ -43,7 +44,7 @@ These paths are the most critical and frequently exercised — changes here carr
 - **Commit format:** Conventional Commits enforced by Commitizen + Husky pre-commit hook
 - **Branch strategy:** `main` (stable releases) + `beta` (pre-releases), feature branches, squash merge
 - **Test location:** `test/unit/` mirrors `lib/` structure; `test/integration/` for end-to-end
-- **Module system:** ES modules in source, bundled with tsdown into both CJS and ESM for npm distribution (see `package.json` -> `exports`)
+- **Module system:** ES modules only, bundled with tsdown for npm distribution. CommonJS support was removed -- see [MIGRATION.md](./MIGRATION.md).
 - **Build before test:** `npm test` runs `pretest` which includes lint + build
 
 ## Integration Points
