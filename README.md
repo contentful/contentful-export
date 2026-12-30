@@ -29,7 +29,24 @@ npm install contentful-export
 
 ## :hand: Usage
 
-### CommonJS
+> **:warning: CommonJS support is deprecated.** `contentful-export` now ships both ESM (`import`) and CommonJS (`require`) builds, but **CJS support will be dropped in the next major version**. New code should use ESM.
+
+### ESM
+
+```javascript
+import contentfulExport from 'contentful-export'
+
+const options = {
+  spaceId: '<space_id>',
+  managementToken: '<content_management_api_key>',
+  ...
+}
+
+// contentfulExport returns a Promise so you can use async/await, etc.
+await contentfulExport(options)
+```
+
+### CommonJS (deprecated)
 
 ```javascript
 const contentfulExport = require('contentful-export')
@@ -49,27 +66,12 @@ contentfulExport(options)
   })
 ```
 
-### ESM
-
-```javascript
-import contentfulExport from 'contentful-export'
-
-const options = {
-  spaceId: '<space_id>',
-  managementToken: '<content_management_api_key>',
-  ...
-}
-
-// contentfulExport returns a Promise so you can use async/await, etc.
-await contentfulExport(options)
-```
-
 ### Querying
 
 To scope your export, you are able to pass query parameters. All search parameters of our API are supported as documented in our [API documentation](https://www.contentful.com/developers/docs/references/content-delivery-api/#/reference/search-parameters).
 
 ```javascript
-const contentfulExport = require('contentful-export')
+import contentfulExport from 'contentful-export'
 
 const options = {
   spaceId: '<space_id>',
@@ -84,7 +86,7 @@ contentfulExport(options)
 The Export tool also support multiple inline queries.
 
 ```javascript
-const contentfulExport = require('contentful-export')
+import contentfulExport from 'contentful-export'
 
 const options = {
   spaceId: '<space_id>',
@@ -104,7 +106,7 @@ contentfulExport(options)
 ### Export an environment
 
 ```javascript
-const contentfulExport = require('contentful-export')
+import contentfulExport from 'contentful-export'
 
 const options = {
   spaceId: '<space_id>',
@@ -318,7 +320,7 @@ contentfulExport({
 If a space is configured to use the [embargoed assets feature](https://www.contentful.com/help/media/embargoed-assets/), certain options will need to be set to use the export/import tooling. When exporting content, the `downloadAssets` option must be set to `true`. This will download the asset files to your local machine. Then, when importing content ([using `contentful-import`](https://github.com/contentful/contentful-import)), the `uploadAssets` option must be set to `true` and the `assetsDirectory` must be set to the directory that contains all of the exported asset folders.
 
 ```javascript
-const contentfulExport = require("contentful-export");
+import contentfulExport from "contentful-export";
 
 const options = {
   spaceId: "<space_id>",

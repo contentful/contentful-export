@@ -2,8 +2,19 @@
   "name": "contentful-export",
   "version": "0.0.0-determined-by-semantic-release",
   "description": "this tool allows you to export a space to a JSON dump",
-  "main": "dist/index.js",
-  "types": "types.d.ts",
+  "type": "commonjs",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./types.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "default": "./dist/cjs/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "engines": {
     "node": ">=22"
   },
@@ -11,9 +22,9 @@
     "contentful-export": "./bin/contentful-export"
   },
   "scripts": {
-    "build": "npm run clean && npm run check && babel lib --out-dir dist",
-    "build:watch": "babel lib --out-dir dist --watch",
-    "check": "tsc",
+    "build": "npm run clean && tsdown && npm run build:markers",
+    "build:markers": "echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json && echo '{\"type\":\"module\"}' > dist/esm/package.json",
+    "build:watch": "tsdown --watch",
     "clean": "rimraf dist && rimraf coverage",
     "lint": "eslint lib bin/* types.d.ts",
     "lint:fix": "npm run lint -- --fix",
@@ -64,7 +75,6 @@
     "yargs": "^18.0.0"
   },
   "devDependencies": {
-    "@babel/cli": "^7.0.0",
     "@babel/core": "^7.0.0",
     "@babel/plugin-proposal-object-rest-spread": "^7.0.0",
     "@babel/preset-env": "^7.0.0",
@@ -73,7 +83,6 @@
     "@types/jest": "^30.0.0",
     "@typescript-eslint/eslint-plugin": "^8.2.0",
     "babel-jest": "^30.0.0",
-    "babel-plugin-add-module-exports": "^1.0.2",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^8.27.0",
     "eslint-config-standard": "^17.0.0",
@@ -89,7 +98,8 @@
     "nock": "^15.0.0",
     "opener": "^1.4.1",
     "rimraf": "^4.0.7",
-    "semantic-release": "^25.0.2"
+    "semantic-release": "^25.0.2",
+    "tsdown": "^0.23.13"
   },
   "files": [
     "bin",

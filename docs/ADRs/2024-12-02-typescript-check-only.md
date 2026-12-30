@@ -5,6 +5,8 @@
 
 Accepted
 
+> **Note:** The standalone `tsc --noEmit` check this ADR added is removed as part of [006](./2026-12-28-tsdown-dual-cjs-esm.md), which migrates the build to tsdown and drops the separate type-check step in favor of relying on build success, lint, and tests.
+
 ## Context
 
 The codebase is written in JavaScript but lacked type safety. TypeScript's `checkJs` feature allows type-checking existing `.js` files without rewriting them in `.ts`. A `types.d.ts` file was already maintained for the public API surface.
